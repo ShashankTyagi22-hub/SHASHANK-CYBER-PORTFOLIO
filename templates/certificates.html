@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Certifications | Shashank Tyagi</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .cert-page {
+            min-height: 100vh;
+            padding: 70px 0;
+        }
+
+        .cert-header {
+            margin-bottom: 35px;
+        }
+
+        .cert-header h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            margin: 10px 0;
+        }
+
+        .cert-header p {
+            color: #9baac8;
+        }
+
+        .cert-search {
+            display: block;
+            width: 100%;
+            max-width: 550px;
+            padding: 14px 18px;
+            margin: 25px 0 35px;
+            border-radius: 12px;
+            border: 1px solid #223050;
+            background: #0d152b;
+            color: white;
+            outline: none;
+        }
+
+        .cert-search:focus {
+            border-color: #4da3ff;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .cert-card {
+            background: #0d152b;
+            border: 1px solid #223050;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+            border-color: #4da3ff;
+        }
+
+        .cert-card[hidden] {
+            display: none;
+        }
+
+        .cert-preview {
+            height: 210px;
+            background: #111d38;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .cert-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .pdf-icon {
+            font-size: 65px;
+        }
+
+        .cert-content {
+            padding: 23px;
+        }
+
+        .cert-content h2 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .cert-content p {
+            color: #9baac8;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .cert-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .cert-actions a {
+            padding: 8px 14px;
+            border-radius: 9px;
+            border: 1px solid #223050;
+            color: #4da3ff;
+            font-size: 13px;
+        }
+
+        .cert-actions a:hover {
+            border-color: #4da3ff;
+        }
+
+        .no-results {
+            color: #9baac8;
+            padding: 25px 0;
+        }
+
+        @media (max-width: 900px) {
+            .cert-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .cert-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cert-page {
+                padding: 40px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+    <div class="container nav-container">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            <span class="logo-icon">⬡</span>
+            Shashank Tyagi
+        </a>
+
+        <a href="{{ url_for('home') }}#certificates"
+           class="btn btn-outline">
+            ← Back to Portfolio
+        </a>
+
+    </div>
+</header>
+
+
+<!-- CERTIFICATES PAGE -->
+<main class="cert-page">
+
+    <div class="container">
+
+        <div class="cert-header">
+
+            <p style="color:#4da3ff;">
+                // certifications
+            </p>
+
+            <h1>My Certifications</h1>
+
+            <p>
+                Explore my professional certifications,
+                technical training, and learning achievements.
+            </p>
+
+        </div>
+
+        <!-- SEARCH -->
+        <label for="certificateSearch">
+            Search Certificates
+        </label>
+
+        <input
+            type="search"
+            id="certificateSearch"
+            class="cert-search"
+            placeholder="Search by certificate or organization...">
+
+        <!-- CERTIFICATE CARDS -->
+        <div class="cert-grid" id="certificateGrid">
+
+            {% for certificate in certificates %}
+
+            <article
+                class="cert-card"
+                data-search="{{ (certificate.title ~ ' ' ~ certificate.organization)|lower }}">
+
+                <div class="cert-preview">
+
+                    {% if certificate.file %}
+
+                        {% set extension = certificate.file.rsplit('.', 1)[-1]|lower %}
+
+                        {% if extension in ['png', 'jpg', 'jpeg', 'webp'] %}
+
+                            <img
+                                src="{{ url_for('static', filename=certificate.file) }}"
+                                alt="{{ certificate.title }}"
+                                loading="lazy">
+
+                        {% else %}
+
+                            <span class="pdf-icon">📄</span>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <span class="pdf-icon">🏆</span>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="cert-content">
+
+                    <h2>{{ certificate.title }}</h2>
+
+                    <p>{{ certificate.organization }}</p>
+
+                    {% if certificate.issue_date %}
+                    <p>Issued: {{ certificate.issue_date }}</p>
+                    {% endif %}
+
+                    {% if certificate.description %}
+                    <p>{{ certificate.description }}</p>
+                    {% endif %}
+
+                    <div class="cert-actions">
+
+                        {% if certificate.file %}
+
+                        <a
+                            href="{{ url_for('static', filename=certificate.file) }}"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            View Certificate ↗
+                        </a>
+
+                        {% endif %}
+
+                        {% if certificate.credential_url %}
+
+                        <a
+                            href="{{ certificate.credential_url }}"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Verify Credential ↗
+                        </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% else %}
+
+            <p class="no-results">
+                No certificates have been added yet.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+        <p id="noSearchResults"
+           class="no-results"
+           hidden>
+            No matching certificates found.
+        </p>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="container footer-content">
+
+        <p>© 2026 Shashank Tyagi</p>
+
+        <a href="{{ url_for('home') }}">
+            Back to Portfolio ↑
+        </a>
+
+    </div>
+
+</footer>
+
+
+<!-- SEARCH FUNCTIONALITY -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const searchInput = document.getElementById("certificateSearch");
+    const cards = document.querySelectorAll(".cert-card");
+    const noResults = document.getElementById("noSearchResults");
+
+    searchInput.addEventListener("input", () => {
+
+        const query = searchInput.value.trim().toLowerCase();
+
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+
+            const searchText = card.dataset.search || "";
+
+            const matches = searchText.includes(query);
+
+            card.hidden = !matches;
+
+            if (matches) {
+                visibleCount++;
+            }
+
+        });
+
+        noResults.hidden = visibleCount > 0 || cards.length === 0;
+
+    });
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | Shashank Cyber Portfolio</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            background:
+                radial-gradient(
+                    circle at 50% 20%,
+                    rgba(77, 163, 255, 0.12),
+                    transparent 45%
+                ),
+                #060b1d;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 40px;
+            background: #0d152b;
+            border: 1px solid #223050;
+            border-radius: 22px;
+            box-shadow:
+                0 0 40px rgba(77, 163, 255, 0.12);
+        }
+
+        .login-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 18px;
+            background: linear-gradient(
+                110deg,
+                #4da3ff,
+                #a675ff
+            );
+            color: #061020;
+            font-size: 34px;
+        }
+
+        .login-card h1 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #9baac8;
+            margin-bottom: 30px;
+        }
+
+        .login-group {
+            margin-bottom: 20px;
+        }
+
+        .login-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .login-group input {
+            width: 100%;
+            padding: 13px;
+            background: #080f24;
+            border: 1px solid #223050;
+            border-radius: 10px;
+            color: white;
+            outline: none;
+        }
+
+        .login-group input:focus {
+            border-color: #4da3ff;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(
+                110deg,
+                #4da3ff,
+                #a675ff
+            );
+            color: #061020;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .login-button:hover {
+            opacity: 0.9;
+        }
+
+        .login-error {
+            margin-bottom: 20px;
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(255, 70, 90, 0.12);
+            border: 1px solid #ff465a;
+            color: #ff8794;
+            text-align: center;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #4da3ff;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-page">
+
+        <div class="login-card">
+
+            <div class="login-icon">
+                🛡
+            </div>
+
+            <h1>Owner Sign In</h1>
+
+            <p class="login-subtitle">
+                Shashank's Cybersecurity Portfolio
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="login-error" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST"
+                  action="{{ url_for('login') }}">
+
+                <div class="login-group">
+
+                    <label for="email">
+                        Admin Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter admin email"
+                        autocomplete="username"
+                        required>
+
+                </div>
+
+                <div class="login-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter password"
+                        autocomplete="current-password"
+                        required>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="login-button">
+
+                    Secure Login →
+
+                </button>
+
+            </form>
+
+            <a href="{{ url_for('home') }}"
+               class="back-link">
+                ← Back to Portfolio
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
